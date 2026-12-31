@@ -8,6 +8,7 @@ SPHINXOPTS    ?=
 # locked project environment, so we use --with to inject it at build time only.
 SPHINXBUILD   ?= uv run --with sphinx-toolbox sphinx-build
 SPHINXAUTOBUILD ?= uv run --with sphinx-toolbox --with sphinx-autobuild sphinx-autobuild
+PORT          ?= 8000
 SOURCEDIR     = .
 BUILDDIR      = _build
 
@@ -15,7 +16,8 @@ BUILDDIR      = _build
 help:
 	@$(SPHINXBUILD) -M help "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS) $(O)
 
-# Watch for changes and rebuild; serves on http://127.0.0.1:8000
+# Watch for changes and rebuild; serves on http://127.0.0.1:8000 by default.
+# To serve another worktree alongside it, run make livehtml PORT=8001.
 #
 # SOURCEDIR is the project root, so the watcher sees the whole tree.  Two things
 # must be excluded or the build retriggers itself endlessly:
@@ -38,7 +40,7 @@ help:
 # (conf.py's exclude_patterns only affects which sources are parsed, not what the
 # watcher monitors.)
 livehtml:
-	@$(SPHINXAUTOBUILD) "$(SOURCEDIR)" "$(BUILDDIR)/html" --ignore "$(BUILDDIR)" --re-ignore "__pycache__" $(SPHINXOPTS) $(O)
+	@$(SPHINXAUTOBUILD) "$(SOURCEDIR)" "$(BUILDDIR)/html" --port "$(PORT)" --ignore "$(BUILDDIR)" --re-ignore "__pycache__" $(SPHINXOPTS) $(O)
 
 .PHONY: help livehtml Makefile
 
